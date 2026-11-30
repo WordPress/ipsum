@@ -344,5 +344,29 @@ if ( ! function_exists( 'ipsum_register_block_styles' ) ) :
 endif;
 add_action( 'init', 'ipsum_register_block_styles' );
 
+// Tells the sidebar patterns which way the site reads, whoever is looking at them.
+if ( ! function_exists( 'ipsum_is_site_rtl' ) ) :
+	/**
+	 * Checks whether the site language is written right to left.
+	 *
+	 * In the editors, is_rtl() follows the language of the current user. A pattern
+	 * that used it there would save that user's direction into the template.
+	 *
+	 * @since Ipsum 1.0
+	 *
+	 * @return bool Whether the site language is written right to left.
+	 */
+	function ipsum_is_site_rtl() {
+		$switched = switch_to_locale( get_locale() );
+		$is_rtl   = is_rtl();
+
+		if ( $switched ) {
+			restore_previous_locale();
+		}
+
+		return $is_rtl;
+	}
+endif;
+
 // Registers the design guide ability for agents.
 require get_parent_theme_file_path( 'inc/abilities.php' );

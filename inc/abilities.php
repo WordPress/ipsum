@@ -45,7 +45,7 @@ if ( ! function_exists( 'ipsum_register_abilities' ) ) :
 						'patternContent' => array(
 							'type'        => 'array',
 							'title'       => __( 'Pattern Content', 'ipsum' ),
-							'description' => __( 'Optional. Slugs of theme patterns, such as the ones in pagePatterns, whose block markup to return. When set without fields, only the patternContent section is returned.', 'ipsum' ),
+							'description' => __( 'Optional. Slugs of theme patterns, such as the ones in pagePatterns, whose block markup to return. Pass it alone, without fields, to get only the patternContent section. The markup needs no section from fields, and each section listed there is added to the answer.', 'ipsum' ),
 							'items'       => array( 'type' => 'string' ),
 						),
 					),
